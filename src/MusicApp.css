@@ -1,0 +1,84 @@
+.musicapp { background: #fff; color: #111; display: flex; flex-direction: column; padding-bottom: 34px; --red: #fa2d48; }
+.musicapp .battery { background: currentColor; }
+.musicapp .bar-btn { background: #111; background-clip: content-box; }
+.mu-body { flex: 1; overflow-y: auto; }
+.cv { width: 100%; aspect-ratio: 1; border-radius: 8px; object-fit: cover; display: grid; place-items: center; padding: 8px; text-align: center; color: #fff; font-weight: 700; font-size: 15px; box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+
+.mu-lib { padding: 8px 20px 16px; }
+.mu-lib h1 { margin: 6px 0 14px; font-size: 34px; font-weight: 700; }
+.mu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 16px; }
+.mu-grid button { text-align: left; display: flex; flex-direction: column; gap: 2px; }
+.mu-grid .cv { margin-bottom: 6px; }
+.mu-grid b { font-size: 15px; }
+.mu-grid small { font-size: 14px; color: #8a8a8f; }
+
+.mu-detail { padding: 8px 20px 16px; }
+.mu-back { color: var(--red); font-size: 19px; }
+.mu-cover { width: 62%; margin: 10px auto 16px; }
+.mu-detail h2 { margin: 0; text-align: center; font-size: 22px; }
+.mu-artist { margin: 2px 0; text-align: center; color: var(--red); font-size: 20px; }
+.mu-meta { margin: 0; text-align: center; color: #8a8a8f; font-size: 12px; }
+.mu-btns { display: flex; gap: 12px; margin: 16px 0 8px; }
+.mu-btns button { flex: 1; height: 44px; border-radius: 10px; background: #f0f0f3; color: var(--red); font-size: 17px; font-weight: 600; }
+.mu-tracks { list-style: none; margin: 0; padding: 0; }
+.mu-tracks li { display: flex; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px solid #ececf0; cursor: pointer; }
+.mu-tracks .n { width: 22px; text-align: center; color: #8a8a8f; }
+.mu-tracks li.on .n, .mu-tracks li.on b { color: var(--red); }
+.mu-tracks b { font-size: 16px; font-weight: 500; }
+.mu-tracks small { display: block; font-size: 12px; color: #8a8a8f; }
+.mu-tracks .t { margin-left: auto; color: #8a8a8f; font-size: 15px; }
+
+.mu-mini { display: flex; align-items: center; gap: 12px; height: 58px; padding: 0 16px; background: #f4f4f7; border-top: 1px solid #e5e5ea; }
+.mu-thumb { width: 40px; flex: none; }
+.mu-thumb .cv { font-size: 0; padding: 0; border-radius: 6px; box-shadow: none; }
+.mu-mini b { flex: 1; font-size: 15px; font-weight: 500; }
+.mu-mini button { font-size: 17px; padding: 0 6px; }
+
+.mu-tabs { display: flex; height: 50px; border-top: 1px solid #e5e5ea; background: #fafafc; }
+.mu-tabs span { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 10px; color: #8a8a8f; }
+.mu-tabs i { font-style: normal; font-size: 20px; line-height: 1.1; }
+.mu-tabs .on { color: var(--red); }
+.mu-tabs span { gap: 2px; }
+.mu-tabs svg { display: block; }
+.mu-btns button { display: flex; align-items: center; justify-content: center; gap: 8px; height: 50px; border-radius: 12px; background: #f2f2f7; color: #fa2d48; font-size: 17px; font-weight: 600; }
+.mu-back { display: flex; align-items: center; gap: 2px; font-size: 19px; }
+.mu-back { display: inline-flex; align-items: center; gap: 4px; margin-left: -4px; }
+.mu-btns button { height: 42px; font-size: 15px; border-radius: 10px; gap: 6px; }
+.mu-btns svg { width: 18px; height: 18px; }
+.mu-artist { font-weight: 500; -webkit-text-stroke: 0.15px var(--red); }
+.mu-back svg { position: relative; top: 2px; }
+img.cv { padding: 0; display: block; object-fit: cover; }
+.mu-grid .cv { box-shadow: none; }
+.mu-sec { margin: 20px 0 10px; font-size: 20px; font-weight: 700; }
+.mu-head { display: flex; justify-content: space-between; align-items: baseline; }
+.mu-edit { color: var(--red); font-size: 17px; }
+.mu-menu, .mu-pl, .mu-songs { list-style: none; margin: 0; padding: 0; border-top: 1px solid #e5e5ea; }
+.mu-menu li { display: flex; align-items: center; gap: 14px; padding: 13px 0 13px 4px; border-bottom: 1px solid #e5e5ea; font-size: 20px; cursor: pointer; }
+.mu-menu svg { flex: none; color: var(--red); }
+.mu-recent { margin: 22px 0 12px; font-size: 20px; font-weight: 700; }
+.mu-pl li, .mu-songs li { display: flex; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px solid #ececf0; cursor: pointer; }
+.mu-th { width: 52px; flex: none; }
+.mu-th .cv { font-size: 0; padding: 0; border-radius: 6px; box-shadow: none; }
+.mu-av { flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #d9d9de, #b9b9c0); color: #fff; font-weight: 700; font-size: 18px; }
+.mu-pl b, .mu-songs b { display: block; font-size: 16px; font-weight: 500; }
+.mu-pl small, .mu-songs small { display: block; font-size: 13px; color: #8a8a8f; }
+.mu-songs li.on b { color: var(--red); }
+.mu-songs .t { margin-left: auto; color: #8a8a8f; font-size: 15px; }
+/* 미니 플레이어 아이콘 크기: 숫자만 바꾸세요 */
+.mu-mini { --mi-play: 24px; --mi-next: 26px; }
+.mu-mini .mi { display: grid; place-items: center; padding: 0 6px; }
+.mu-mini .mi svg { display: block; }
+.mi-play svg { width: var(--mi-play); height: var(--mi-play); }
+.mi-next svg { width: var(--mi-next); height: var(--mi-next); }
+
+/* 아티스트 목록의 도영 프로필 원/글씨 크기: 숫자만 바꾸세요 */
+.mu-pl { --av-size: 52px; --av-font: 18px; --aname-size: 20px; }
+.mu-av { width: var(--av-size); height: var(--av-size); font-size: var(--av-font); }
+.mu-pl .mu-aname { font-size: var(--aname-size); }
+
+/* 화살표(뒤로가기, 아이콘 전부) 끝이 항상 둥글게 */
+.musicapp svg { stroke-linecap: round; stroke-linejoin: round; }
+.mu-back svg { overflow: visible; }
+img.mu-av { object-fit: cover; display: block; padding: 0; }
+.mu-mini { --mu-mini-title-y: -3px; }
+.mu-mini b { position: relative; top: var(--mu-mini-title-y); }

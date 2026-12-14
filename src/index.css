@@ -1,0 +1,138 @@
+:root {
+  --ink: #071a33; --deep: #0d2b57; --sea: #2f6fd0; --sky: #8cc8ff; --foam: #eaf6ff;
+  --wallpaper: radial-gradient(120% 60% at 50% 0%, rgba(140,200,255,.35), transparent 60%),
+    linear-gradient(180deg, #0b1f45 0%, #1f5aa8 58%, #8cc8ff 100%);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body, #root { margin: 0; height: 100%; }
+body { background: #02060f; color: #fff; overscroll-behavior: none;
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif; }
+button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
+
+.stage { height: 100dvh; display: flex; justify-content: center; }
+.phone { position: relative; width: 100%; max-width: 430px; height: 100dvh; overflow: hidden; background: var(--wallpaper); }
+.phone > section { position: absolute; inset: 0; }
+
+.status { display: flex; justify-content: space-between; padding: max(14px, env(safe-area-inset-top)) 28px 0; font-weight: 600; font-size: 15px; }
+.status-r { display: flex; gap: 6px; align-items: center; }
+.battery { width: 24px; height: 12px; border-radius: 4px; background: #fff; display: inline-block; }
+
+.lock { z-index: 30; background: var(--wallpaper); touch-action: none; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+.lock.gone { transform: translateY(-105%); pointer-events: none; }
+.lock-top { text-align: center; padding-top: 14dvh; }
+.lock-date { font-size: 19px; font-weight: 500; opacity: .85; }
+.lock-time { font-size: 92px; font-weight: 600; letter-spacing: -2px; line-height: 1.05; }
+.lock-hint { position: absolute; left: 0; right: 0; bottom: 66px; text-align: center; font-size: 15px; opacity: .8; }
+.bar { position: absolute; left: 50%; bottom: 14px; width: 130px; height: 5px; margin-left: -65px; border-radius: 3px; background: rgba(255,255,255,.85); }
+
+.home { z-index: 10; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px 0; padding: 22px 12px; }
+.icon { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.tile { width: min(15.5vw, 62px); height: min(15.5vw, 62px); border-radius: 22.37%; overflow: hidden; display: grid; place-items: center; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+.cal { display: flex; flex-direction: column; align-items: center; color: #111 }
+.cal i { position: relative; top: -3px; }
+.cal b { position: relative; top: 1px; }
+.cal b { font-size: 12px; font-weight: 600; color: #ff3b30; }
+.cal i { font-style: normal; font-size: min(10.5vw, 40px); font-weight: 300; line-height: 1.05; }
+.name { font-size: 12px; }
+.dock { position: absolute; left: 12px; right: 12px; bottom: 20px; display: flex; justify-content: space-around; padding: 12px 8px; border-radius: 30px; background: rgba(255,255,255,.2); backdrop-filter: blur(20px); }
+
+.appview { z-index: 20; background: var(--ink); animation: open .28s cubic-bezier(.2,.8,.2,1); }
+.appview header { padding: max(14px, env(safe-area-inset-top)) 20px 18px; }
+.appview h1 { margin: 36px 0 0; font-size: 30px; }
+.appview main { padding: 20px; }
+.todo { opacity: .55; }
+.bar-btn { height: 28px; width: 160px; margin-left: -80px; bottom: 6px; background: rgba(255,255,255,.85); background-clip: content-box; padding: 11px 0; }
+@keyframes open { from { transform: scale(.9); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .lock, .appview { transition: none; animation: none; } }
+
+.lock-quick { position: absolute; left: 40px; right: 40px; bottom: 52px; display: flex; justify-content: space-between; }
+.qbtn { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; background: rgba(20,30,60,.45); backdrop-filter: blur(14px); }
+.qbtn.on { background: #fff; color: #111; }
+
+.widget { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: calc(100% - 40px); margin: 16px 20px 0; padding: 12px 14px; border-radius: 22px; background: rgba(255,255,255,.92); color: #111; text-align: left; cursor: pointer; }
+.sch h4 { margin: 0 0 4px; font-size: 12.5px; }
+.sch h4.later { margin-top: 8px; color: #8a8a8f; }
+.sch-item { display: flex; gap: 6px; margin-bottom: 7px; }
+.sch-time { flex: none; width: 32px; padding-top: 2px; font-size: 10.5px; }
+.sch-bar { flex: none; width: 3px; border-radius: 2px; background: #2f6fd0; }
+.sch-item b { display: block; font-size: 12.5px; }
+.sch-item small { display: block; font-size: 10px; color: #8a8a8f; }
+.mini h4 { margin: 0 0 3px; font-size: 12.5px; }
+.mini-grid { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 2px; text-align: center; }
+.mini-grid span { height: 17px; line-height: 17px; font-size: 11px; font-weight: 600; }
+.mini-grid .dow { font-size: 8.5px; font-weight: 500; color: #9a9aa0; }
+.mini-grid .sun { color: #ff3b30; }
+.mini-grid .today { background: #111; color: #fff; border-radius: 6px; }
+.tilewrap { position: relative; display: block; }
+.badge { position: absolute; top: -7px; right: -7px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: #ff3b30; font-size: 14px; font-weight: 600; display: grid; place-items: center; }
+.dots { position: absolute; left: 0; right: 0; bottom: 122px; display: flex; justify-content: center; gap: 10px; }
+.dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.4); }
+.dots i.on { background: #fff; }
+.notices { list-style: none; margin: 0; padding: 0; }
+.notices li { display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+.av { flex: none; width: 44px; height: 44px; border-radius: 50%; background: #3a3a45; display: grid; place-items: center; font-weight: 600; }
+.n-top { display: flex; justify-content: space-between; gap: 8px; }
+.n-top .miss { color: #ff453a; }
+.n-top time { font-size: 12px; opacity: .6; white-space: nowrap; }
+.notices p { margin: 4px 0 0; font-size: 14px; opacity: .78; white-space: pre-line; }
+img.tile { display: block; object-fit: cover; }
+.tile > svg { position: relative; left: var(--dx, 0); top: var(--dy, 0); }
+
+/* 위젯 글씨 크기: 숫자만 바꾸세요. 이미 직접 바꾼 값이 있으면 그 숫자를 여기에 넣으세요 */
+.widget { --t-date: 12.5px; --t-time: 10.5px; --t-title: 12px; --t-sub: 10px; --t-month: 12.5px; --t-day: 12px; --t-dow: 8.5px; }
+.sch h4 { font-size: var(--t-date); }
+.sch-time { font-size: var(--t-time); }
+.sch-item b { font-size: var(--t-title); }
+.sch-item small { font-size: var(--t-sub); }
+.mini h4 { font-size: var(--t-month); }
+.mini-grid span { font-size: var(--t-day); }
+.mini-grid .dow { font-size: var(--t-dow); }
+.mini-grid span { position: relative; }
+.mini-grid .dot { position: absolute; left: 50%; bottom: 1px; width: 3px; height: 3px; margin-left: -1.5px; border-radius: 50%; background: #9a9aa0; }
+.mini-grid .today .dot { background: #bbb; }
+
+/* 날짜 숫자 간격 */
+.mini-grid { row-gap: -1px; column-gap: 0px; padding: 0 0px; }
+.mini-grid span { height: 22px; line-height: 17px; }
+.sch { contain: size; overflow: hidden; }
+.bar-btn { --bar-w: 140px; --bar-h: 5px; --bar-color: rgba(255,255,255,.85); width: var(--bar-w); margin-left: calc(var(--bar-w) / -2); height: calc(var(--bar-h) + 22px); background: none !important; }
+.bar-btn::after { content: ''; display: block; width: 100%; height: 100%; border-radius: 999px; background: var(--bar-color); }
+.calapp .bar-btn, .musicapp .bar-btn { --bar-color: #111; }
+:root { --sb-up: 8px; --sb-font: 17px; }
+.status { font-size: var(--sb-font); }
+.status > * { position: relative; top: calc(var(--sb-up) * -1); }
+.sb-l { display: flex; align-items: center; gap: 6px; }
+.status-r { gap: 6px; }
+:root { --sb-bell: 17px; --sb-bell-y: 3px; --sb-sig: 18px; --sb-wifi: 18px; --sb-bat: 30px; }
+.sb-bell { width: var(--sb-bell); height: var(--sb-bell); position: relative; top: var(--sb-bell-y); }
+.sb-sig { width: var(--sb-sig); height: auto; }
+.sb-wifi { width: var(--sb-wifi); height: auto; }
+.sb-bat { width: var(--sb-bat); height: auto; }
+.lock-notices { position: absolute; left: 14px; right: 14px; bottom: 132px; display: flex; flex-direction: column; gap: 8px; }
+.notice { display: flex; gap: 10px; align-items: flex-start; text-align: left; padding: 11px 12px; border-radius: 20px; background: rgba(255,255,255,.22); backdrop-filter: blur(22px); color: #fff; }
+.notice .n-ic { flex: none; }
+.notice .n-ic .tile { width: 38px; height: 38px; box-shadow: none; }
+.notice > div { flex: 1; min-width: 0; }
+.notice .n-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.notice b { font-size: 15px; }
+.notice small { font-size: 13px; opacity: .7; white-space: nowrap; }
+.notice p { margin: 2px 0 0; font-size: 14px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+:root { --notice-time-y: -3.5px; }
+.notice small { position: relative; top: var(--notice-time-y); }
+:root {
+  --wallpaper-home: url('/wallpaper/home.JPG') center / cover no-repeat;
+  --wallpaper-lock: url('/wallpaper/lock.JPG') center / cover no-repeat;
+}
+.phone { background: var(--wallpaper-home), var(--wallpaper); }
+.lock { background: var(--wallpaper-lock), var(--wallpaper); }
+/* 잠금화면 시계 위치: 숫자만 바꾸세요 */
+:root { --lock-clock-x: -2px; --lock-clock-y: -25px; }
+.lock-top { position: relative; left: var(--lock-clock-x); top: var(--lock-clock-y); }
+/* 잠금화면 시계·날짜 색: 마지막 숫자가 투명도예요 (0이 완전 투명, 1이 불투명) */
+:root { --lock-time-color: rgba(255, 255, 255, 1); --lock-date-color: var(--lock-time-color); }
+.lock-date { color: var(--lock-date-color); opacity: 1; }
+.lock-time { color: var(--lock-time-color); mix-blend-mode: overlay;}
+/* 손전등·카메라 버튼: 배경이 비치는 유리 느낌. 투명도(마지막 숫자)와 흐림(blur)만 바꾸세요 */
+.qbtn { background: rgba(255, 255, 255, .22); -webkit-backdrop-filter: blur(30px); backdrop-filter: blur(18px); color: #fff; }
+.qbtn.on { background: rgba(0, 0, 0, .25); color: #111; }
